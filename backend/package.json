@@ -4,8 +4,7 @@
   "private": true,
   "main": "src/servidor.js",
   "scripts": {
-    "iniciar": "node src/servidor.js",
-    "sembrar": "node src/sembrar.js"
+    "iniciar": "node src/servidor.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -12,6 +12,6 @@ const Negocio = sequelize.define('Negocio', {
   tieneCredito: { type: DataTypes.BOOLEAN, defaultValue: false },
   interesaCredito: { type: DataTypes.BOOLEAN, defaultValue: false },
   etapa: { type: DataTypes.ENUM('micro', 'pequena', 'pyme'), defaultValue: 'micro' },
-});
+}, { tableName: 'negocios' });
 
 module.exports = Negocio;

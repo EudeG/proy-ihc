@@ -8,6 +8,6 @@ const Video = sequelize.define('Video', {
   enlace: { type: DataTypes.STRING, allowNull: false },
   categoria: DataTypes.STRING,
   vistas: { type: DataTypes.INTEGER, defaultValue: 0 },
-});
+}, { tableName: 'videos' });
 
 module.exports = Video;

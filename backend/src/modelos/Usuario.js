@@ -18,6 +18,6 @@ const Usuario = sequelize.define('Usuario', {
   ocupacion: DataTypes.STRING,
   participoAntes: { type: DataTypes.BOOLEAN, defaultValue: false }, // cursos previos del banco
   aceptaDatos: { type: DataTypes.BOOLEAN, defaultValue: false }, // consentimiento
-});
+}, { tableName: 'usuarios' });
 
 module.exports = Usuario;

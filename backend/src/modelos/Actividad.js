@@ -10,6 +10,6 @@ const Actividad = sequelize.define('Actividad', {
   fechaInicio: { type: DataTypes.DATE, allowNull: false },
   fechaFin: DataTypes.DATE,
   cupo: DataTypes.INTEGER, // vacío = sin límite
-});
+}, { tableName: 'actividades' });
 
 module.exports = Actividad;
