@@ -18,3 +18,12 @@ Después ejecutar `backend/sql/02_materiales.sql`.
    pnpm exec sequelize-auto -o "./src/models" -d neondb -h TU_SERVIDOR -u neondb_owner -x "TU_CONTRASENA" -p 5432 -e postgres -l es5 --cp c
    ```
 5. `pnpm start` y abrir http://localhost:3000/api/salud
+
+## Rutas del backend
+
+| Método y ruta | Qué hace |
+| --- | --- |
+| POST /api/acceso/registro | Crea la cuenta de una emprendedora |
+| POST /api/acceso/sesion | Inicia sesión y devuelve el token |
+| GET /api/acceso/perfil | Datos, roles y permisos (pide token) |
+| GET /api/roles | Roles con sus permisos (solo con permiso) |
