@@ -1,6 +1,6 @@
 // Punto de partida del backend
 const express = require('express');
-const { sequelize } = require('./modelos');
+const sequelize = require('./config/baseDatos');
 
 const app = express();
 app.use(express.json()); // para leer datos en formato JSON
