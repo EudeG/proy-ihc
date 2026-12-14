@@ -12,5 +12,9 @@ Después ejecutar `backend/sql/02_materiales.sql`.
 1. `cd backend`
 2. `npm install`
 3. Copiar `.env.example` como `.env` (si no existe) y llenar `DATABASE_URL`.
-4. `npm run modelos` (crea `src/modelos` leyendo las tablas; vuelve a escribir esos archivos cada vez).
+4. Crear los modelos desde las tablas (PowerShell; vuelve a escribir esos archivos cada vez):
+   ```
+   $env:PGSSLMODE="require"
+   npx sequelize-auto -o "./src/modelos" -d neondb -h TU_SERVIDOR -u neondb_owner -x "TU_CONTRASENA" -p 5432 -e postgres -l es5 --cp c
+   ```
 5. `npm start` y abrir http://localhost:3000/api/salud

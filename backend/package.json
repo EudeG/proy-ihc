@@ -4,8 +4,7 @@
   "private": true,
   "main": "src/servidor.js",
   "scripts": {
-    "start": "node src/servidor.js",
-    "modelos": "node generar_modelos.js"
+    "start": "node src/servidor.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
