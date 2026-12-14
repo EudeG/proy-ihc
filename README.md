@@ -15,6 +15,6 @@ Después ejecutar `backend/sql/02_materiales.sql`.
 4. Crear los modelos desde las tablas (PowerShell; vuelve a escribir esos archivos cada vez):
    ```
    $env:PGSSLMODE="require"
-   pnpm exec sequelize-auto -o "./src/modelos" -d neondb -h TU_SERVIDOR -u neondb_owner -x "TU_CONTRASENA" -p 5432 -e postgres -l es5 --cp c
+   pnpm exec sequelize-auto -o "./src/models" -d neondb -h TU_SERVIDOR -u neondb_owner -x "TU_CONTRASENA" -p 5432 -e postgres -l es5 --cp c
    ```
 5. `pnpm start` y abrir http://localhost:3000/api/salud
