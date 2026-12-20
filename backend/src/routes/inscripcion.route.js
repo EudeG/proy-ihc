@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const { getMisInscripciones, getInscritas, createInscripcion, updateAsistencia, deleteInscripcion } = require('../controllers/inscripcionControlador');
+const { getMisInscripciones, getInscritas, createInscripcion, updateAsistencia, deleteInscripcion } = require('../controllers/inscripcion.controller');
 const verificarSesion = require('../middleware/verificarSesion');
 const verificarPermiso = require('../middleware/verificarPermiso');
 

@@ -37,3 +37,24 @@ Después ejecutar `backend/sql/02_materiales.sql`.
 | DELETE /api/inscripciones/:id | Cancelo mi inscripción (pide token) |
 | GET /api/inscripciones/actividad/:actividadId | Inscritas de una actividad (permiso `asistencia.registrar`) |
 | PUT /api/inscripciones/:id/asistencia | Marca si asistió (permiso `asistencia.registrar`) |
+| GET /api/negocios/mios | Mis negocios con el historial de etapas (pide token) |
+| POST /api/negocios | Registra un negocio; la etapa se calcula sola (pide token) |
+| PUT /api/negocios/:id | Edita mi negocio; si cambia de etapa queda en el historial (pide token) |
+| GET /api/foros | Mensajes del foro general, o de una actividad con `?actividadId=` (pide token) |
+| POST /api/foros | Publica un mensaje (pide token) |
+| POST /api/foros/:id/respuesta | Responde un mensaje (permiso `foro.responder`) |
+| PUT /api/foros/:id/oculto | Oculta o muestra un mensaje (permiso `foro.moderar`) |
+| GET /api/videos | Webinars grabados, con `?categoria=` opcional (pide token) |
+| GET /api/videos/:id | Una grabación (pide token) |
+| POST /api/videos/:id/vista | Suma una vista (pide token) |
+| POST /api/videos, PUT /api/videos/:id, DELETE /api/videos/:id | Agrega, edita y elimina grabaciones (permiso `videos.gestionar`) |
+| GET /api/materiales/actividad/:actividadId | Material de una actividad (pide token) |
+| POST /api/materiales, DELETE /api/materiales/:id | Sube y quita material (permiso `contenido.subir`) |
+| GET /api/reportes/indicadores | Números generales del programa (permiso `reportes.ver`) |
+| GET /api/reportes/rse | Informe de RSE en datos; con `?formato=excel` se descarga el .xlsx (permiso `reportes.exportar`) |
+| GET /api/usuarios | Usuarias con sus roles (permiso `permisos.gestionar`) |
+| PUT /api/usuarios/:id/roles | Cambia los roles de una usuaria (permiso `permisos.gestionar`) |
+| GET /api/roles/permisos | Todos los permisos que existen (permiso `permisos.gestionar`) |
+| PUT /api/roles/:id/permisos | Cambia los permisos de un rol y lo anota en `cambios_permisos` (permiso `permisos.gestionar`) |
+
+Para descargar el informe en Excel hay que instalar una vez: `pnpm add exceljs` (dentro de `backend`).

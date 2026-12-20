@@ -1,5 +1,9 @@
 const { Router } = require("express");
-const { getRoles } = require("../controllers/rol.controller");
+const {
+  getRoles,
+  getPermisos,
+  updatePermisosRol,
+} = require("../controllers/rol.controller");
 const verificarSesion = require("../middleware/verificarSesion");
 const verificarPermiso = require("../middleware/verificarPermiso");
 
@@ -10,6 +14,20 @@ router.get(
   verificarSesion,
   verificarPermiso("permisos.gestionar"),
   getRoles,
+);
+
+router.get(
+  "/permisos",
+  verificarSesion,
+  verificarPermiso("permisos.gestionar"),
+  getPermisos,
+);
+
+router.put(
+  "/:id/permisos",
+  verificarSesion,
+  verificarPermiso("permisos.gestionar"),
+  updatePermisosRol,
 );
 
 module.exports = router;

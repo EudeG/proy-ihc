@@ -10,6 +10,12 @@ app.use("/api/acceso", require("./routes/acceso.route"));
 app.use("/api/roles", require("./routes/rol.route"));
 app.use("/api/actividades", require("./routes/actividad.route"));
 app.use("/api/inscripciones", require("./routes/inscripcion.route"));
+app.use("/api/negocios", require("./routes/negocio.route"));
+app.use("/api/foros", require("./routes/foro.route"));
+app.use("/api/videos", require("./routes/video.route"));
+app.use("/api/materiales", require("./routes/material.route"));
+app.use("/api/reportes", require("./routes/reporte.route"));
+app.use("/api/usuarios", require("./routes/usuario.route"));
 
 // Ruta de prueba: dice si el servidor está funcionando
 app.get("/api/salud", (req, res) => {
