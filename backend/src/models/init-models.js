@@ -1,10 +1,12 @@
 var DataTypes = require("sequelize").DataTypes;
 var _actividades = require("./actividades");
 var _cambios_permisos = require("./cambios_permisos");
+var _configuraciones = require("./configuraciones");
 var _historial_etapas = require("./historial_etapas");
 var _inscripciones = require("./inscripciones");
 var _materiales = require("./materiales");
 var _mensajes_foro = require("./mensajes_foro");
+var _metas = require("./metas");
 var _negocios = require("./negocios");
 var _permisos = require("./permisos");
 var _roles = require("./roles");
@@ -16,10 +18,12 @@ var _videos = require("./videos");
 function initModels(sequelize) {
   var actividades = _actividades(sequelize, DataTypes);
   var cambios_permisos = _cambios_permisos(sequelize, DataTypes);
+  var configuraciones = _configuraciones(sequelize, DataTypes);
   var historial_etapas = _historial_etapas(sequelize, DataTypes);
   var inscripciones = _inscripciones(sequelize, DataTypes);
   var materiales = _materiales(sequelize, DataTypes);
   var mensajes_foro = _mensajes_foro(sequelize, DataTypes);
+  var metas = _metas(sequelize, DataTypes);
   var negocios = _negocios(sequelize, DataTypes);
   var permisos = _permisos(sequelize, DataTypes);
   var roles = _roles(sequelize, DataTypes);
@@ -68,10 +72,12 @@ function initModels(sequelize) {
   return {
     actividades,
     cambios_permisos,
+    configuraciones,
     historial_etapas,
     inscripciones,
     materiales,
     mensajes_foro,
+    metas,
     negocios,
     permisos,
     roles,

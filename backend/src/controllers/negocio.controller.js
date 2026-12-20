@@ -1,15 +1,23 @@
 // Paquete 1 Acceso y perfil | Casos de uso: CU-06 (parte del negocio), CU-07, CU-08
 // Negocios de las emprendedoras y su etapa (micro, pequeña o PyME)
 const sequelize = require("../config/baseDatos");
-const { negocios, historial_etapas } = require("../config/modelos");
+const { negocios, historial_etapas, configuraciones } = require("../config/modelos");
 
-const LIMITE_PEQUENA = 15; // más de 15 personas = PyME
+// Hasta cuántas personas es pequeña; con más es PyME. La administradora lo puede cambiar
+const leerLimitePequena = async () => {
+  try {
+    const configuracion = await configuraciones.findByPk("limite_pequena");
+    return configuracion ? configuracion.valor : 15;
+  } catch (error) {
+    return 15; // si aún no existe la tabla (falta ejecutar 03_metas.sql), usa 15
+  }
+};
 
 // micro = sola o con familia, sin turnos
-// pequeña = con turnos o con empleados, hasta 15
-// pyme = más de 15
-const calcularEtapa = (empleados, tieneTurnos) => {
-  if (empleados > LIMITE_PEQUENA) return "pyme";
+// pequeña = con turnos o con empleados, hasta el límite
+// pyme = más del límite (15 por defecto)
+const calcularEtapa = (empleados, tieneTurnos, limitePequena) => {
+  if (empleados > limitePequena) return "pyme";
   if (empleados > 0 || tieneTurnos) return "pequena";
   return "micro";
 };
@@ -42,7 +50,7 @@ const createNegocio = async (req, res) => {
       return res.status(400).json({ mensaje: "Los empleados deben ser un número entero (0 o más)" });
     }
 
-    const etapa = calcularEtapa(empleados, tieneTurnos === true);
+    const etapa = calcularEtapa(empleados, tieneTurnos === true, await leerLimitePequena());
 
     // transaction = o se guarda todo (negocio e historial) o no se guarda nada
     const nuevo = await sequelize.transaction(async (t) => {
@@ -87,7 +95,7 @@ const updateNegocio = async (req, res) => {
     }
 
     const turnos = tieneTurnos === undefined ? negocio.tieneTurnos : tieneTurnos === true;
-    const etapa = calcularEtapa(empleados, turnos);
+    const etapa = calcularEtapa(empleados, turnos, await leerLimitePequena());
     const etapaAnterior = negocio.etapa; // se guarda antes de editar
 
     await sequelize.transaction(async (t) => {

@@ -16,6 +16,8 @@ app.use("/api/videos", require("./routes/video.route"));
 app.use("/api/materiales", require("./routes/material.route"));
 app.use("/api/reportes", require("./routes/reporte.route"));
 app.use("/api/usuarios", require("./routes/usuario.route"));
+app.use("/api/metas", require("./routes/meta.route"));
+app.use("/api/configuraciones", require("./routes/configuracion.route"));
 
 // Ruta de prueba: dice si el servidor está funcionando
 app.get("/api/salud", (req, res) => {

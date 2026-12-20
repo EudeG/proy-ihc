@@ -1,4 +1,4 @@
-// Paquete 3 Foros y contenido | Casos de uso: CU-18
+// Paquete 3 Foros y contenido | Casos de uso: CU-18, CU-24
 // Webinars grabados (videos de YouTube)
 const { videos } = require("../config/modelos");
 
@@ -89,4 +89,41 @@ const deleteVideo = async (req, res) => {
   }
 };
 
-module.exports = { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo };
+// Carga varias grabaciones de una vez (el Excel de webinars, ya convertido a lista):
+// { "videos": [{ "titulo": "...", "disertante": "...", "enlace": "...", "categoria": "..." }] }
+const createVideosLote = async (req, res) => {
+  try {
+    const lista = req.body?.videos;
+    if (!Array.isArray(lista) || lista.length === 0) {
+      return res.status(400).json({ mensaje: 'Envíe la lista de grabaciones' });
+    }
+
+    // Solo sirven las filas que tienen título y enlace
+    const validas = lista
+      .filter((v) => v && v.titulo && v.enlace)
+      .map((v) => ({ titulo: v.titulo, disertante: v.disertante, enlace: v.enlace, categoria: v.categoria }));
+    if (validas.length === 0) {
+      return res.status(400).json({ mensaje: 'Ninguna fila tiene título y enlace' });
+    }
+
+    // Los enlaces que ya existen se saltan, para poder subir el Excel otra vez sin repetir
+    const existentes = await videos.findAll({ where: { enlace: validas.map((v) => v.enlace) }, attributes: ['enlace'] });
+    const yaEstan = new Set(existentes.map((v) => v.enlace));
+    const nuevas = validas.filter((v) => !yaEstan.has(v.enlace));
+
+    if (nuevas.length > 0) {
+      await videos.bulkCreate(nuevas);
+    }
+    res.status(201).json({
+      mensaje: 'Grabaciones cargadas',
+      cargadas: nuevas.length,
+      repetidas: validas.length - nuevas.length,
+      incompletas: lista.length - validas.length,
+    });
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ mensaje: 'No se pudieron cargar las grabaciones' });
+  }
+};
+
+module.exports = { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo, createVideosLote };

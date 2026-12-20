@@ -1,4 +1,4 @@
-// Paquete 2 Actividades y asistencia | Casos de uso: CU-10, CU-11, CU-12, CU-14, CU-15
+// Paquete 2 Actividades y asistencia | Casos de uso: CU-10, CU-11, CU-12, CU-14, CU-15, CU-16, CU-17
 // Inscripciones y asistencia
 const { inscripciones, actividades, usuarios } = require('../config/modelos');
 
@@ -104,4 +104,81 @@ const deleteInscripcion = async (req, res) => {
   }
 };
 
-module.exports = { getMisInscripciones, getInscritas, createInscripcion, updateAsistencia, deleteInscripcion };
+// Marca como culminados a quienes entregó Unifranz al terminar el programa.
+// Llega la lista de personas: { "personas": [{ "ci": "1234567" }, { "correo": "ana@correo.com" }] }
+const putCulminados = async (req, res) => {
+  try {
+    const personas = req.body?.personas;
+    if (!Array.isArray(personas) || personas.length === 0) {
+      return res.status(400).json({ mensaje: 'Envíe la lista de personas que culminaron' });
+    }
+
+    const actividad = await actividades.findByPk(req.params.actividadId);
+    if (!actividad) {
+      return res.status(404).json({ mensaje: 'Actividad no encontrada' });
+    }
+
+    const inscritas = await inscripciones.findAll({
+      where: { actividadId: actividad.id },
+      include: [{ model: usuarios, as: 'usuario', attributes: ['id', 'ci', 'correo'] }],
+    });
+
+    const encontradas = [];
+    const noEncontradas = [];
+    for (const persona of personas) {
+      const ci = String(persona.ci || '').trim();
+      const correo = String(persona.correo || '').trim().toLowerCase();
+      // Se busca por carnet o por correo
+      const inscripcion = inscritas.find((i) => i.usuario && ((ci && i.usuario.ci === ci) || (correo && i.usuario.correo === correo)));
+      if (inscripcion) {
+        encontradas.push(inscripcion.id);
+      } else {
+        noEncontradas.push(persona); // no está inscrita en esta actividad
+      }
+    }
+
+    if (encontradas.length > 0) {
+      await inscripciones.update({ culmino: true }, { where: { id: encontradas } });
+    }
+    res.json({ mensaje: 'Culminados registrados', actualizadas: encontradas.length, noEncontradas });
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ mensaje: 'No se pudieron registrar los culminados' });
+  }
+};
+
+// Descarga (en CSV) la lista de quienes cumplieron, para emitir los certificados con Certifier.
+// En los programas largos cumplen quienes culminaron; en lo demás, quienes asistieron
+const getCertifier = async (req, res) => {
+  try {
+    const actividad = await actividades.findByPk(req.params.actividadId);
+    if (!actividad) {
+      return res.status(404).json({ mensaje: 'Actividad no encontrada' });
+    }
+
+    const campo = actividad.tipo === 'programa' ? 'culmino' : 'asistio';
+    const lista = await inscripciones.findAll({
+      where: { actividadId: actividad.id, [campo]: true },
+      include: [{ model: usuarios, as: 'usuario', attributes: ['nombres', 'apellidos', 'correo'] }],
+    });
+
+    // Cada dato va entre comillas; si empieza con = + - @ se le antepone ' para que Excel no lo tome como fórmula
+    const celda = (texto) => {
+      const limpio = String(texto ?? '').replace(/"/g, '""');
+      return '"' + (/^[=+\-@]/.test(limpio) ? "'" + limpio : limpio) + '"';
+    };
+    const filas = ['Nombre,Correo,Curso'];
+    for (const i of lista.filter((x) => x.usuario)) {
+      filas.push([i.usuario.nombres + ' ' + i.usuario.apellidos, i.usuario.correo, actividad.titulo].map(celda).join(','));
+    }
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename=certifier-actividad-' + actividad.id + '.csv');
+    res.send('\uFEFF' + filas.join('\n')); // \uFEFF hace que Excel lea bien las tildes
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ mensaje: 'No se pudo generar la lista' });
+  }
+};
+
+module.exports = { getMisInscripciones, getInscritas, createInscripcion, updateAsistencia, deleteInscripcion, putCulminados, getCertifier };

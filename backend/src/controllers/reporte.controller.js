@@ -1,28 +1,80 @@
-// Paquete 4 Reportes y administración | Casos de uso: CU-25, CU-27
+// Paquete 4 Reportes y administración | Casos de uso: CU-25, CU-26, CU-27
 // Indicadores e informe de RSE
+const { Op } = require("sequelize");
 const {
-  usuarios, usuarios_roles, roles, negocios, actividades, inscripciones,
+  usuarios, usuarios_roles, roles, negocios, actividades, inscripciones, metas,
 } = require("../config/modelos");
+const contarAtendidas = require("../utils/atendidas");
 
-// Números generales del programa
+// Números generales del programa.
+// Filtros opcionales: ?desde=2026-01-01&hasta=2026-06-30 (fecha de las actividades), ?departamento=Santa Cruz, ?etapa=micro
 const getIndicadores = async (req, res) => {
   try {
-    const totalUsuarias = await usuarios.count();
-    const totalActividades = await actividades.count();
-    const totalInscripciones = await inscripciones.count();
-    const totalAsistencias = await inscripciones.count({ where: { asistio: true } });
-    const totalNegocios = await negocios.count();
-    const conCredito = await negocios.count({ where: { tieneCredito: true } });
-    const interesadas = await negocios.count({ where: { interesaCredito: true } });
+    const { desde, hasta, departamento, etapa } = req.query;
 
-    // group = cuenta por separado cada etapa: [{ etapa: "micro", count: "3" }, ...]
+    const fechaDesde = desde ? new Date(desde) : null;
+    const fechaHasta = hasta ? new Date(hasta) : null;
+    if ((fechaDesde && isNaN(fechaDesde)) || (fechaHasta && isNaN(fechaHasta))) {
+      return res.status(400).json({ mensaje: "Las fechas deben tener el formato AAAA-MM-DD" });
+    }
+    if (etapa && !["micro", "pequena", "pyme"].includes(etapa)) {
+      return res.status(400).json({ mensaje: "La etapa debe ser micro, pequena o pyme" });
+    }
+
+    // Filtro por fecha de la actividad (hasta incluye el día completo)
+    const dondeActividad = {};
+    if (fechaDesde || fechaHasta) {
+      dondeActividad.fechaInicio = {};
+      if (fechaDesde) dondeActividad.fechaInicio[Op.gte] = fechaDesde;
+      if (fechaHasta) dondeActividad.fechaInicio[Op.lt] = new Date(fechaHasta.getTime() + 24 * 60 * 60 * 1000);
+    }
+    const dondeUsuaria = departamento ? { departamento } : {};
+
+    // Se arma de nuevo en cada consulta porque Sequelize modifica lo que recibe
+    const unirInscripciones = () => [
+      { model: actividades, as: "actividad", where: dondeActividad, required: true },
+      { model: usuarios, as: "usuario", where: dondeUsuaria, required: true },
+    ];
+
+    const totalUsuarias = await usuarios.count({ where: dondeUsuaria });
+    const totalActividades = await actividades.count({ where: dondeActividad });
+    const totalInscripciones = await inscripciones.count({ include: unirInscripciones() });
+    const totalAsistencias = await inscripciones.count({ where: { asistio: true }, include: unirInscripciones() });
+
+    const lista = await negocios.findAll({
+      where: etapa ? { etapa } : {},
+      attributes: ["etapa", "tieneCredito", "interesaCredito"],
+      include: [{ model: usuarios, as: "usuario", attributes: [], where: dondeUsuaria, required: true }],
+    });
     const porEtapa = { micro: 0, pequena: 0, pyme: 0 };
-    const grupos = await negocios.count({ group: ["etapa"] });
-    grupos.forEach((g) => { porEtapa[g.etapa] = Number(g.count); });
+    lista.forEach((n) => { porEtapa[n.etapa] += 1; });
+
+    // Meta del año de "desde" (o del año actual) y cuánto se avanzó
+    const anio = fechaDesde ? fechaDesde.getFullYear() : new Date().getFullYear();
+    let metaAnual = { anio, meta: null, atendidas: 0, porcentaje: null };
+    try {
+      const meta = await metas.findOne({ where: { anio } });
+      const atendidas = await contarAtendidas(anio);
+      metaAnual = {
+        anio,
+        meta: meta ? meta.emprendedorasAtendidas : null,
+        atendidas,
+        porcentaje: meta ? Math.round((atendidas * 100) / meta.emprendedorasAtendidas) : null,
+      };
+    } catch (error) {
+      console.error("Meta anual no disponible (falta ejecutar 03_metas.sql):", error.message);
+    }
 
     res.json({
-      totalUsuarias, totalActividades, totalInscripciones, totalAsistencias,
-      totalNegocios, conCredito, interesadas, porEtapa,
+      totalUsuarias,
+      totalActividades,
+      totalInscripciones,
+      totalAsistencias,
+      totalNegocios: lista.length,
+      conCredito: lista.filter((n) => n.tieneCredito).length,
+      interesadas: lista.filter((n) => n.interesaCredito).length,
+      porEtapa,
+      metaAnual,
     });
   } catch (error) {
     console.error(error.message);
