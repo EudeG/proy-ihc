@@ -32,42 +32,131 @@ function initModels(sequelize) {
   var usuarios_roles = _usuarios_roles(sequelize, DataTypes);
   var videos = _videos(sequelize, DataTypes);
 
-  permisos.belongsToMany(roles, { as: 'rolIdRoles', through: roles_permisos, foreignKey: "permisoId", otherKey: "rolId" });
-  roles.belongsToMany(permisos, { as: 'permisoIdPermisos', through: roles_permisos, foreignKey: "rolId", otherKey: "permisoId" });
-  roles.belongsToMany(usuarios, { as: 'usuarioIdUsuarios', through: usuarios_roles, foreignKey: "rolId", otherKey: "usuarioId" });
-  usuarios.belongsToMany(roles, { as: 'rolIdRolesUsuariosRoles', through: usuarios_roles, foreignKey: "usuarioId", otherKey: "rolId" });
-  inscripciones.belongsTo(actividades, { as: "actividad", foreignKey: "actividadId"});
-  actividades.hasMany(inscripciones, { as: "inscripciones", foreignKey: "actividadId"});
-  materiales.belongsTo(actividades, { as: "actividad", foreignKey: "actividadId"});
-  actividades.hasMany(materiales, { as: "materiales", foreignKey: "actividadId"});
-  mensajes_foro.belongsTo(actividades, { as: "actividad", foreignKey: "actividadId"});
-  actividades.hasMany(mensajes_foro, { as: "mensajesForos", foreignKey: "actividadId"});
-  mensajes_foro.belongsTo(mensajes_foro, { as: "respuestaA", foreignKey: "respuestaAId"});
-  mensajes_foro.hasMany(mensajes_foro, { as: "mensajesForos", foreignKey: "respuestaAId"});
-  historial_etapas.belongsTo(negocios, { as: "negocio", foreignKey: "negocioId"});
-  negocios.hasMany(historial_etapas, { as: "historialEtapas", foreignKey: "negocioId"});
-  cambios_permisos.belongsTo(permisos, { as: "permiso", foreignKey: "permisoId"});
-  permisos.hasMany(cambios_permisos, { as: "cambiosPermisos", foreignKey: "permisoId"});
-  roles_permisos.belongsTo(permisos, { as: "permiso", foreignKey: "permisoId"});
-  permisos.hasMany(roles_permisos, { as: "rolesPermisos", foreignKey: "permisoId"});
-  cambios_permisos.belongsTo(roles, { as: "rol", foreignKey: "rolId"});
-  roles.hasMany(cambios_permisos, { as: "cambiosPermisos", foreignKey: "rolId"});
-  roles_permisos.belongsTo(roles, { as: "rol", foreignKey: "rolId"});
-  roles.hasMany(roles_permisos, { as: "rolesPermisos", foreignKey: "rolId"});
-  usuarios_roles.belongsTo(roles, { as: "rol", foreignKey: "rolId"});
-  roles.hasMany(usuarios_roles, { as: "usuariosRoles", foreignKey: "rolId"});
-  actividades.belongsTo(usuarios, { as: "facilitador", foreignKey: "facilitadorId"});
-  usuarios.hasMany(actividades, { as: "actividades", foreignKey: "facilitadorId"});
-  cambios_permisos.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId"});
-  usuarios.hasMany(cambios_permisos, { as: "cambiosPermisos", foreignKey: "usuarioId"});
-  inscripciones.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId"});
-  usuarios.hasMany(inscripciones, { as: "inscripciones", foreignKey: "usuarioId"});
-  mensajes_foro.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId"});
-  usuarios.hasMany(mensajes_foro, { as: "mensajesForos", foreignKey: "usuarioId"});
-  negocios.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId"});
-  usuarios.hasMany(negocios, { as: "negocios", foreignKey: "usuarioId"});
-  usuarios_roles.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId"});
-  usuarios.hasMany(usuarios_roles, { as: "usuariosRoles", foreignKey: "usuarioId"});
+  permisos.belongsToMany(roles, {
+    as: "rolIdRoles",
+    through: roles_permisos,
+    foreignKey: "permisoId",
+    otherKey: "rolId",
+  });
+  roles.belongsToMany(permisos, {
+    as: "permisoIdPermisos",
+    through: roles_permisos,
+    foreignKey: "rolId",
+    otherKey: "permisoId",
+  });
+  roles.belongsToMany(usuarios, {
+    as: "usuarioIdUsuarios",
+    through: usuarios_roles,
+    foreignKey: "rolId",
+    otherKey: "usuarioId",
+  });
+  usuarios.belongsToMany(roles, {
+    as: "rolIdRolesUsuariosRoles",
+    through: usuarios_roles,
+    foreignKey: "usuarioId",
+    otherKey: "rolId",
+  });
+  inscripciones.belongsTo(actividades, {
+    as: "actividad",
+    foreignKey: "actividadId",
+  });
+  actividades.hasMany(inscripciones, {
+    as: "inscripciones",
+    foreignKey: "actividadId",
+  });
+  materiales.belongsTo(actividades, {
+    as: "actividad",
+    foreignKey: "actividadId",
+  });
+  actividades.hasMany(materiales, {
+    as: "materiales",
+    foreignKey: "actividadId",
+  });
+  mensajes_foro.belongsTo(actividades, {
+    as: "actividad",
+    foreignKey: "actividadId",
+  });
+  actividades.hasMany(mensajes_foro, {
+    as: "mensajesForos",
+    foreignKey: "actividadId",
+  });
+  mensajes_foro.belongsTo(mensajes_foro, {
+    as: "respuestaA",
+    foreignKey: "respuestaAId",
+  });
+  mensajes_foro.hasMany(mensajes_foro, {
+    as: "mensajesForos",
+    foreignKey: "respuestaAId",
+  });
+  historial_etapas.belongsTo(negocios, {
+    as: "negocio",
+    foreignKey: "negocioId",
+  });
+  negocios.hasMany(historial_etapas, {
+    as: "historialEtapas",
+    foreignKey: "negocioId",
+  });
+  cambios_permisos.belongsTo(permisos, {
+    as: "permiso",
+    foreignKey: "permisoId",
+  });
+  permisos.hasMany(cambios_permisos, {
+    as: "cambiosPermisos",
+    foreignKey: "permisoId",
+  });
+  roles_permisos.belongsTo(permisos, {
+    as: "permiso",
+    foreignKey: "permisoId",
+  });
+  permisos.hasMany(roles_permisos, {
+    as: "rolesPermisos",
+    foreignKey: "permisoId",
+  });
+  cambios_permisos.belongsTo(roles, { as: "rol", foreignKey: "rolId" });
+  roles.hasMany(cambios_permisos, {
+    as: "cambiosPermisos",
+    foreignKey: "rolId",
+  });
+  roles_permisos.belongsTo(roles, { as: "rol", foreignKey: "rolId" });
+  roles.hasMany(roles_permisos, { as: "rolesPermisos", foreignKey: "rolId" });
+  usuarios_roles.belongsTo(roles, { as: "rol", foreignKey: "rolId" });
+  roles.hasMany(usuarios_roles, { as: "usuariosRoles", foreignKey: "rolId" });
+  actividades.belongsTo(usuarios, {
+    as: "facilitador",
+    foreignKey: "facilitadorId",
+  });
+  usuarios.hasMany(actividades, {
+    as: "actividades",
+    foreignKey: "facilitadorId",
+  });
+  cambios_permisos.belongsTo(usuarios, {
+    as: "usuario",
+    foreignKey: "usuarioId",
+  });
+  usuarios.hasMany(cambios_permisos, {
+    as: "cambiosPermisos",
+    foreignKey: "usuarioId",
+  });
+  inscripciones.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId" });
+  usuarios.hasMany(inscripciones, {
+    as: "inscripciones",
+    foreignKey: "usuarioId",
+  });
+  mensajes_foro.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId" });
+  usuarios.hasMany(mensajes_foro, {
+    as: "mensajesForos",
+    foreignKey: "usuarioId",
+  });
+  negocios.belongsTo(usuarios, { as: "usuario", foreignKey: "usuarioId" });
+  usuarios.hasMany(negocios, { as: "negocios", foreignKey: "usuarioId" });
+  usuarios_roles.belongsTo(usuarios, {
+    as: "usuario",
+    foreignKey: "usuarioId",
+  });
+  usuarios.hasMany(usuarios_roles, {
+    as: "usuariosRoles",
+    foreignKey: "usuarioId",
+  });
 
   return {
     actividades,
