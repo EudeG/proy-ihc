@@ -1,3 +1,4 @@
+// Paquete 3 Foros y contenido | Casos de uso: CU-21, CU-22
 const { Router } = require("express");
 const { getMateriales, createMaterial, deleteMaterial } = require("../controllers/material.controller");
 const verificarSesion = require("../middleware/verificarSesion");

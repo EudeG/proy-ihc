@@ -1,3 +1,4 @@
+// Paquete 3 Foros y contenido | Casos de uso: CU-19, CU-20, CU-23
 // Foros: general (sin actividad) o de una actividad
 const { mensajes_foro, usuarios } = require("../config/modelos");
 

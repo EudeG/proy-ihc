@@ -1,3 +1,4 @@
+// Paquete 1 Acceso y perfil | Casos de uso: CU-06 (parte del negocio), CU-07, CU-08
 const { Router } = require("express");
 const { getMisNegocios, createNegocio, updateNegocio } = require("../controllers/negocio.controller");
 const verificarSesion = require("../middleware/verificarSesion");

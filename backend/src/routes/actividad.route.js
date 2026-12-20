@@ -1,3 +1,4 @@
+// Paquete 2 Actividades y asistencia | Casos de uso: CU-09, CU-13
 const { Router } = require("express");
 const {
   getActividades,

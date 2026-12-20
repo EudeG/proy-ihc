@@ -1,3 +1,4 @@
+// Paquete 4 Reportes y administración | Casos de uso: CU-29, CU-30
 // Roles del sistema
 const sequelize = require('../config/baseDatos');
 const { roles, roles_permisos, permisos, cambios_permisos } = require('../config/modelos');

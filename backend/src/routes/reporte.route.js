@@ -1,3 +1,4 @@
+// Paquete 4 Reportes y administración | Casos de uso: CU-25, CU-27
 const { Router } = require("express");
 const { getIndicadores, getInformeRse } = require("../controllers/reporte.controller");
 const verificarSesion = require("../middleware/verificarSesion");

@@ -1,3 +1,4 @@
+// Paquete 4 Reportes y administración | Casos de uso: CU-29, CU-30
 const { Router } = require("express");
 const {
   getRoles,

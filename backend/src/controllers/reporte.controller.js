@@ -1,3 +1,4 @@
+// Paquete 4 Reportes y administración | Casos de uso: CU-25, CU-27
 // Indicadores e informe de RSE
 const {
   usuarios, usuarios_roles, roles, negocios, actividades, inscripciones,

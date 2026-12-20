@@ -1,3 +1,4 @@
+// Paquete 3 Foros y contenido | Casos de uso: CU-18
 const { Router } = require("express");
 const { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo } = require("../controllers/video.controller");
 const verificarSesion = require("../middleware/verificarSesion");

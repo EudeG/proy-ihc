@@ -1,3 +1,4 @@
+// Paquete 2 Actividades y asistencia | Casos de uso: CU-10, CU-11, CU-12, CU-14, CU-15
 // Inscripciones y asistencia
 const { inscripciones, actividades, usuarios } = require('../config/modelos');
 

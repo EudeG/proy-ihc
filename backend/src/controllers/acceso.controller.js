@@ -1,3 +1,4 @@
+// Paquete 1 Acceso y perfil | Casos de uso: CU-01, CU-02, CU-03 (cerrar sesión, CU-04, se hace en el navegador)
 // Registro, inicio de sesión y perfil
 const bcrypt = require('bcryptjs'); // cifra contraseñas
 const jwt = require('jsonwebtoken'); // crea el "pase" de la sesión (token)
