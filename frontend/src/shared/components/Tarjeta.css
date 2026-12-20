@@ -1,0 +1,33 @@
+.tarjeta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.tarjeta--angosta {
+  max-width: 400px;
+}
+
+.tarjeta--ancha {
+  max-width: 640px;
+  padding: 28px;
+}
+
+.tarjeta__titulo {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.tarjeta--ancha .tarjeta__titulo {
+  font-size: 20px;
+}
+
+.tarjeta__subtitulo {
+  font-size: 14px;
+  color: var(--texto-suave);
+}

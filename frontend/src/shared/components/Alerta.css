@@ -1,0 +1,15 @@
+.alerta {
+  padding: 10px 14px;
+  border-radius: var(--radio-boton);
+  font-size: 14px;
+}
+
+.alerta--error {
+  background: var(--error-fondo);
+  color: var(--error);
+}
+
+.alerta--exito {
+  background: var(--exito-fondo);
+  color: var(--exito);
+}

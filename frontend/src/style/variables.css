@@ -1,0 +1,31 @@
+/* Colores, medidas y fuente de todo el sistema (salen del Figma).
+   Para cambiar un color en todas las pantallas, se cambia solo aquí. */
+:root {
+  /* Marca */
+  --rojo: #ed1c24; /* PANTONE 485C */
+  --rojo-oscuro: #c8141b; /* botón rojo al pasar el mouse */
+  --morado: #a05eb5; /* PANTONE 2583C */
+  --morado-oscuro: #7a3f8f;
+  --plomo: #c2c6ca; /* gris del banco, PANTONE 428C */
+
+  /* Fondos, textos y bordes */
+  --fondo: #f6f4f8;
+  --blanco: #ffffff;
+  --texto: #2a2a33;
+  --texto-suave: #5b5f66;
+  --borde: #dcdfe3;
+  --divisor: #eeeff1;
+
+  /* Mensajes */
+  --error: #b3261e;
+  --error-fondo: #fdecea;
+  --exito: #1e7a3c;
+  --exito-fondo: #e7f5ec;
+
+  /* Formas */
+  --radio-campo: 10px;
+  --radio-boton: 8px;
+  --radio-tarjeta: 16px;
+
+  --fuente: "Poppins", sans-serif;
+}

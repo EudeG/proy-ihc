@@ -30,6 +30,29 @@ Los `controllers` y las `routes` están agrupados en carpetas, una por cada paqu
 
 Fuera de los paquetes, porque los usan varios: `config` (base de datos y modelos), `models`, `middleware` (sesión y permisos), `utils` y `servidor.js`.
 
+## Cómo arrancar el front (React)
+
+1. Tener el backend funcionando (`pnpm start` en `backend`).
+2. En otra terminal: `cd frontend`
+3. `pnpm install` (una sola vez)
+4. `pnpm dev` y abrir http://localhost:5173
+
+El front le habla al backend con el prefijo `/api`; `vite.config.js` lo redirige al puerto 3000.
+
+## Estructura del front (por paquetes y por capas)
+
+Igual que el backend, cada paquete del diagrama de casos de uso tiene su carpeta en `frontend/src/package/`. Dentro, cada cosa va en su capa:
+
+| Carpeta | Qué contiene |
+| --- | --- |
+| `paginas` | Arman una pantalla completa juntando componentes y ganchos |
+| `componentes` | Solo lo visual (formularios, tarjetas); no llaman a la API |
+| `ganchos` | La lógica de la pantalla: datos del formulario, envío, errores (`useXxx`) |
+| `servicios` | Las llamadas al backend (consumo de la API) |
+| `datos` | Listas fijas, como las opciones de los campos de selección |
+
+Lo que usan todos los paquetes está en `frontend/src/shared`: `components` (botón, campos, tarjeta), `api` (cliente que habla con el backend), `sesion` (quién inició sesión) y `routes` (páginas protegidas). Los colores y medidas están en `src/style/variables.css`, y cada componente tiene su propio `.css`.
+
 ## Rutas del backend
 
 | Método y ruta                                                 | Qué hace                                                                                                      |

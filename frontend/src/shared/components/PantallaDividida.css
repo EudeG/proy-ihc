@@ -1,0 +1,62 @@
+.pantalla {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Panel morado de la izquierda */
+.pantalla__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 56px;
+  background: var(--morado-oscuro);
+  color: var(--blanco);
+}
+
+.pantalla--ancho .pantalla__panel {
+  flex: 0 0 43.75%;
+}
+
+.pantalla--angosto .pantalla__panel {
+  flex: 0 0 34.375%;
+  padding-inline: 48px;
+}
+
+.pantalla__titulo {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.pantalla__texto {
+  max-width: 460px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pantalla__pie {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Lado derecho, con el formulario al centro */
+.pantalla__contenido {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+/* Celular y pantallas chicas: el panel pasa arriba */
+@media (max-width: 800px) {
+  .pantalla {
+    flex-direction: column;
+  }
+
+  .pantalla--ancho .pantalla__panel,
+  .pantalla--angosto .pantalla__panel {
+    flex: none;
+    padding: 28px 24px;
+  }
+}

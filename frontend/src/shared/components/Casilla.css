@@ -1,0 +1,12 @@
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rojo);
+}

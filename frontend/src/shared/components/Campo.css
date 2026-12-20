@@ -1,0 +1,33 @@
+/* Estilo común de los campos del formulario (CampoTexto y CampoSeleccion) */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0; /* deja que el campo se encoja dentro de la rejilla */
+}
+
+.campo__etiqueta {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.campo__control {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+.campo__control::placeholder {
+  color: var(--texto-suave);
+  opacity: 0.75;
+}
+
+.campo__control:focus {
+  outline: 2px solid var(--morado);
+  outline-offset: 1px;
+}

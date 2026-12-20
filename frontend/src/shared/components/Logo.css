@@ -1,0 +1,11 @@
+.logo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radio-tarjeta);
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 20px;
+  font-weight: 600;
+}
