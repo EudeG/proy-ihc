@@ -3,7 +3,7 @@ const {
   postRegistro,
   postSesion,
   getPerfil,
-} = require("../controllers/accesoControlador");
+} = require("../controllers/acceso.controller");
 const verificarSesion = require("../middleware/verificarSesion");
 
 const router = Router();

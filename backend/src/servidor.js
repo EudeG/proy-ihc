@@ -6,8 +6,10 @@ const app = express();
 app.use(express.json()); // para leer datos en formato JSON
 
 // Rutas
-app.use("/api/acceso", require("./routes/accesoRutas"));
-app.use("/api/roles", require("./routes/rolRutas"));
+app.use("/api/acceso", require("./routes/acceso.route"));
+app.use("/api/roles", require("./routes/rol.route"));
+app.use("/api/actividades", require("./routes/actividad.route"));
+app.use("/api/inscripciones", require("./routes/inscripcion.route"));
 
 // Ruta de prueba: dice si el servidor está funcionando
 app.get("/api/salud", (req, res) => {

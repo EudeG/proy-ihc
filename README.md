@@ -27,3 +27,13 @@ Después ejecutar `backend/sql/02_materiales.sql`.
 | POST /api/acceso/sesion | Inicia sesión y devuelve el token |
 | GET /api/acceso/perfil | Datos, roles y permisos (pide token) |
 | GET /api/roles | Roles con sus permisos (solo con permiso) |
+| GET /api/actividades | Lista de actividades (pide token) |
+| GET /api/actividades/:id | Una actividad (pide token) |
+| POST /api/actividades | Crea una actividad (permiso `actividades.gestionar`) |
+| PUT /api/actividades/:id | Edita una actividad (permiso `actividades.gestionar`) |
+| DELETE /api/actividades/:id | Elimina una actividad sin inscritas (permiso `actividades.gestionar`) |
+| GET /api/inscripciones/mias | Mis inscripciones (pide token) |
+| POST /api/inscripciones | Me inscribo a una actividad (pide token) |
+| DELETE /api/inscripciones/:id | Cancelo mi inscripción (pide token) |
+| GET /api/inscripciones/actividad/:actividadId | Inscritas de una actividad (permiso `asistencia.registrar`) |
+| PUT /api/inscripciones/:id/asistencia | Marca si asistió (permiso `asistencia.registrar`) |
