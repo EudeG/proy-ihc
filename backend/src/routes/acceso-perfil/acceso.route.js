@@ -7,8 +7,8 @@ const {
   putPerfil,
   postRecuperar,
   postRestablecer,
-} = require("../controllers/acceso.controller");
-const verificarSesion = require("../middleware/verificarSesion");
+} = require("../../controllers/acceso-perfil/acceso.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
 
 const router = Router();
 

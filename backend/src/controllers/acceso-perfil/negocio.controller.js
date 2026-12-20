@@ -1,7 +1,7 @@
 // Paquete 1 Acceso y perfil | Casos de uso: CU-06 (parte del negocio), CU-07, CU-08
 // Negocios de las emprendedoras y su etapa (micro, pequeña o PyME)
-const sequelize = require("../config/baseDatos");
-const { negocios, historial_etapas, configuraciones } = require("../config/modelos");
+const sequelize = require("../../config/baseDatos");
+const { negocios, historial_etapas, configuraciones } = require("../../config/modelos");
 
 // Hasta cuántas personas es pequeña; con más es PyME. La administradora lo puede cambiar
 const leerLimitePequena = async () => {

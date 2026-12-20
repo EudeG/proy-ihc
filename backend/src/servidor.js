@@ -6,18 +6,18 @@ const app = express();
 app.use(express.json()); // para leer datos en formato JSON
 
 // Rutas
-app.use("/api/acceso", require("./routes/acceso.route"));
-app.use("/api/roles", require("./routes/rol.route"));
-app.use("/api/actividades", require("./routes/actividad.route"));
-app.use("/api/inscripciones", require("./routes/inscripcion.route"));
-app.use("/api/negocios", require("./routes/negocio.route"));
-app.use("/api/foros", require("./routes/foro.route"));
-app.use("/api/videos", require("./routes/video.route"));
-app.use("/api/materiales", require("./routes/material.route"));
-app.use("/api/reportes", require("./routes/reporte.route"));
-app.use("/api/usuarios", require("./routes/usuario.route"));
-app.use("/api/metas", require("./routes/meta.route"));
-app.use("/api/configuraciones", require("./routes/configuracion.route"));
+app.use("/api/acceso", require("./routes/acceso-perfil/acceso.route"));
+app.use("/api/roles", require("./routes/reportes-administracion/rol.route"));
+app.use("/api/actividades", require("./routes/actividades-asistencia/actividad.route"));
+app.use("/api/inscripciones", require("./routes/actividades-asistencia/inscripcion.route"));
+app.use("/api/negocios", require("./routes/acceso-perfil/negocio.route"));
+app.use("/api/foros", require("./routes/foros-contenido/foro.route"));
+app.use("/api/videos", require("./routes/foros-contenido/video.route"));
+app.use("/api/materiales", require("./routes/foros-contenido/material.route"));
+app.use("/api/reportes", require("./routes/reportes-administracion/reporte.route"));
+app.use("/api/usuarios", require("./routes/reportes-administracion/usuario.route"));
+app.use("/api/metas", require("./routes/reportes-administracion/meta.route"));
+app.use("/api/configuraciones", require("./routes/acceso-perfil/configuracion.route"));
 
 // Ruta de prueba: dice si el servidor está funcionando
 app.get("/api/salud", (req, res) => {

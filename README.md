@@ -21,6 +21,19 @@ Los modelos `metas` y `configuraciones` ya están escritos a mano; si vuelves a 
 5. `pnpm add exceljs nodemailer` (una sola vez: descarga del informe en Excel y envío de correos)
 6. `pnpm start` y abrir http://localhost:3000/api/salud
 
+## Estructura del backend (por paquetes)
+
+Los `controllers` y las `routes` están agrupados en carpetas, una por cada paquete del diagrama de casos de uso. Dentro va un `<tema>.controller.js` y su `<tema>.route.js` con el mismo nombre de carpeta.
+
+| Paquete (carpeta) | Temas |
+| --- | --- |
+| `acceso-perfil` | `acceso`, `negocio`, `configuracion` |
+| `actividades-asistencia` | `actividad`, `inscripcion` |
+| `foros-contenido` | `foro`, `video`, `material` |
+| `reportes-administracion` | `reporte`, `meta`, `usuario`, `rol` |
+
+Fuera de los paquetes, porque los usan varios: `config` (base de datos y modelos), `models`, `middleware` (sesión y permisos), `utils` y `servidor.js`.
+
 ## Rutas del backend
 
 | Método y ruta | Qué hace |

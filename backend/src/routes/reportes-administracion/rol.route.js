@@ -4,9 +4,9 @@ const {
   getRoles,
   getPermisos,
   updatePermisosRol,
-} = require("../controllers/rol.controller");
-const verificarSesion = require("../middleware/verificarSesion");
-const verificarPermiso = require("../middleware/verificarPermiso");
+} = require("../../controllers/reportes-administracion/rol.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
+const verificarPermiso = require("../../middleware/verificarPermiso");
 
 const router = Router();
 

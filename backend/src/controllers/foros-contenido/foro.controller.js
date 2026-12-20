@@ -1,6 +1,6 @@
 // Paquete 3 Foros y contenido | Casos de uso: CU-19, CU-20, CU-23
 // Foros: general (sin actividad) o de una actividad
-const { mensajes_foro, usuarios } = require("../config/modelos");
+const { mensajes_foro, usuarios } = require("../../config/modelos");
 
 // Mensajes visibles. Con ?actividadId=3 trae el foro de esa actividad; sin nada, el foro general
 const getMensajes = async (req, res) => {

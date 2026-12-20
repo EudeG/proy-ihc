@@ -6,9 +6,9 @@ const {
   createActividad,
   updateActividad,
   deleteActividad,
-} = require("../controllers/actividad.controller");
-const verificarSesion = require("../middleware/verificarSesion");
-const verificarPermiso = require("../middleware/verificarPermiso");
+} = require("../../controllers/actividades-asistencia/actividad.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
+const verificarPermiso = require("../../middleware/verificarPermiso");
 
 const router = Router();
 

@@ -3,8 +3,8 @@
 const { Op } = require("sequelize");
 const {
   usuarios, usuarios_roles, roles, negocios, actividades, inscripciones, metas,
-} = require("../config/modelos");
-const contarAtendidas = require("../utils/atendidas");
+} = require("../../config/modelos");
+const contarAtendidas = require("../../utils/atendidas");
 
 // Números generales del programa.
 // Filtros opcionales: ?desde=2026-01-01&hasta=2026-06-30 (fecha de las actividades), ?departamento=Santa Cruz, ?etapa=micro

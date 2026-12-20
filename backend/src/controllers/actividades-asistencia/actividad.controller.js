@@ -1,6 +1,6 @@
 // Paquete 2 Actividades y asistencia | Casos de uso: CU-09, CU-13
 // Actividades: capacitaciones, webinars y programas
-const { actividades, inscripciones, usuarios } = require('../config/modelos');
+const { actividades, inscripciones, usuarios } = require('../../config/modelos');
 
 // Lista todas las actividades (las más próximas primero)
 const getActividades = async (req, res) => {

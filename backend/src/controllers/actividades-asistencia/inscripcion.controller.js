@@ -1,6 +1,6 @@
 // Paquete 2 Actividades y asistencia | Casos de uso: CU-10, CU-11, CU-12, CU-14, CU-15, CU-16, CU-17
 // Inscripciones y asistencia
-const { inscripciones, actividades, usuarios } = require('../config/modelos');
+const { inscripciones, actividades, usuarios } = require('../../config/modelos');
 
 // Actividades en las que está inscrita la persona que inició sesión
 const getMisInscripciones = async (req, res) => {

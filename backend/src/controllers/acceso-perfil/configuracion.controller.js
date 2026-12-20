@@ -1,6 +1,6 @@
 // Paquete 1 Acceso y perfil | Casos de uso: CU-07 (límites de las etapas)
 // Valores que la administradora puede cambiar (por ejemplo, el límite de la pequeña empresa)
-const { configuraciones } = require("../config/modelos");
+const { configuraciones } = require("../../config/modelos");
 
 // Lista de configuraciones
 const getConfiguraciones = async (req, res) => {

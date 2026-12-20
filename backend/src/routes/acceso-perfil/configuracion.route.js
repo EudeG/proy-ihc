@@ -1,8 +1,8 @@
 // Paquete 1 Acceso y perfil | Casos de uso: CU-07 (límites de las etapas)
 const { Router } = require("express");
-const { getConfiguraciones, updateConfiguracion } = require("../controllers/configuracion.controller");
-const verificarSesion = require("../middleware/verificarSesion");
-const verificarPermiso = require("../middleware/verificarPermiso");
+const { getConfiguraciones, updateConfiguracion } = require("../../controllers/acceso-perfil/configuracion.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
+const verificarPermiso = require("../../middleware/verificarPermiso");
 
 const router = Router();
 

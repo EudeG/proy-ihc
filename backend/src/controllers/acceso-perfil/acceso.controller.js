@@ -2,9 +2,9 @@
 // Registro, inicio de sesión y perfil
 const bcrypt = require('bcryptjs'); // cifra contraseñas
 const jwt = require('jsonwebtoken'); // crea el "pase" de la sesión (token)
-const sequelize = require('../config/baseDatos');
-const { usuarios, roles, usuarios_roles, roles_permisos, permisos } = require('../config/modelos');
-const enviarCorreo = require('../utils/enviarCorreo');
+const sequelize = require('../../config/baseDatos');
+const { usuarios, roles, usuarios_roles, roles_permisos, permisos } = require('../../config/modelos');
+const enviarCorreo = require('../../utils/enviarCorreo');
 
 // Crea la cuenta de una emprendedora
 const postRegistro = async (req, res) => {

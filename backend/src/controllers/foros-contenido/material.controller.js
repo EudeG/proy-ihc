@@ -1,7 +1,7 @@
 // Paquete 3 Foros y contenido | Casos de uso: CU-21, CU-22
 // Material de cada actividad (enlaces a presentaciones y guías)
-const { materiales, actividades } = require("../config/modelos");
-const tienePermiso = require("../utils/tienePermiso");
+const { materiales, actividades } = require("../../config/modelos");
+const tienePermiso = require("../../utils/tienePermiso");
 
 // ¿Puede esta persona cambiar el material de la actividad?
 // El facilitador solo en las suyas; quien gestiona actividades, en todas

@@ -1,8 +1,8 @@
 // Paquete 4 Reportes y administración | Casos de uso: CU-31
 const { Router } = require("express");
-const { getMeta, updateMeta } = require("../controllers/meta.controller");
-const verificarSesion = require("../middleware/verificarSesion");
-const verificarPermiso = require("../middleware/verificarPermiso");
+const { getMeta, updateMeta } = require("../../controllers/reportes-administracion/meta.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
+const verificarPermiso = require("../../middleware/verificarPermiso");
 
 const router = Router();
 

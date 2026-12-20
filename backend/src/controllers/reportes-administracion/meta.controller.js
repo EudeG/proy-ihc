@@ -1,7 +1,7 @@
 // Paquete 4 Reportes y administración | Casos de uso: CU-31
 // Meta anual de emprendedoras atendidas
-const { metas } = require("../config/modelos");
-const contarAtendidas = require("../utils/atendidas");
+const { metas } = require("../../config/modelos");
+const contarAtendidas = require("../../utils/atendidas");
 
 // Meta de un año (?anio=2026; si no se indica, el año actual) y cuánto se avanzó
 const getMeta = async (req, res) => {

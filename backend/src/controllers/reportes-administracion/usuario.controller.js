@@ -1,7 +1,7 @@
 // Paquete 4 Reportes y administración | Casos de uso: CU-28
 // Gestión de usuarias (pantalla Usuarias de la administradora)
-const sequelize = require("../config/baseDatos");
-const { usuarios, usuarios_roles, roles } = require("../config/modelos");
+const sequelize = require("../../config/baseDatos");
+const { usuarios, usuarios_roles, roles } = require("../../config/modelos");
 
 // Lista de usuarias con sus roles
 const getUsuarios = async (req, res) => {

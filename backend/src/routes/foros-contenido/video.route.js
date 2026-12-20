@@ -1,8 +1,8 @@
 // Paquete 3 Foros y contenido | Casos de uso: CU-18, CU-24
 const { Router } = require("express");
-const { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo, createVideosLote } = require("../controllers/video.controller");
-const verificarSesion = require("../middleware/verificarSesion");
-const verificarPermiso = require("../middleware/verificarPermiso");
+const { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo, createVideosLote } = require("../../controllers/foros-contenido/video.controller");
+const verificarSesion = require("../../middleware/verificarSesion");
+const verificarPermiso = require("../../middleware/verificarPermiso");
 
 const router = Router();
 
