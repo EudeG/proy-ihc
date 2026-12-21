@@ -41,6 +41,14 @@ const getIndicadores = async (req, res) => {
     const totalInscripciones = await inscripciones.count({ include: unirInscripciones() });
     const totalAsistencias = await inscripciones.count({ where: { asistio: true }, include: unirInscripciones() });
 
+    // Certificados: en los programas de Unifranz los recibe quien culminó; en lo demás, quien asistió
+    const marcadas = await inscripciones.findAll({
+      where: { [Op.or]: [{ asistio: true }, { culmino: true }] },
+      attributes: ["asistio", "culmino"],
+      include: unirInscripciones(),
+    });
+    const totalCertificados = marcadas.filter((i) => (i.actividad.tipo === "programa" ? i.culmino : i.asistio)).length;
+
     const lista = await negocios.findAll({
       where: etapa ? { etapa } : {},
       attributes: ["etapa", "tieneCredito", "interesaCredito"],
@@ -70,6 +78,7 @@ const getIndicadores = async (req, res) => {
       totalActividades,
       totalInscripciones,
       totalAsistencias,
+      totalCertificados,
       totalNegocios: lista.length,
       conCredito: lista.filter((n) => n.tieneCredito).length,
       interesadas: lista.filter((n) => n.interesaCredito).length,

@@ -1,20 +1,23 @@
 // Paquete 4 Reportes y administración | Casos de uso: CU-28
 // Gestión de usuarias (pantalla Usuarias de la administradora)
 const sequelize = require("../../config/baseDatos");
-const { usuarios, usuarios_roles, roles } = require("../../config/modelos");
+const { usuarios, usuarios_roles, roles, negocios } = require("../../config/modelos");
 
-// Lista de usuarias con sus roles
+// Lista de usuarias con sus roles, su cédula y la etapa de su negocio (si tiene)
 const getUsuarios = async (req, res) => {
   try {
     const lista = await usuarios.findAll({
-      attributes: ["id", "nombres", "apellidos", "correo", "celular", "createdAt"],
+      attributes: ["id", "nombres", "apellidos", "correo", "ci", "celular", "createdAt"],
       order: [["apellidos", "ASC"]],
     });
     const asignados = await usuarios_roles.findAll({ include: [{ model: roles, as: "rol" }] });
+    const negociosDeUsuarias = await negocios.findAll({ attributes: ["usuarioId", "etapa"], order: [["id", "ASC"]] });
 
     res.json(lista.map((u) => ({
       ...u.toJSON(),
       roles: asignados.filter((a) => a.usuarioId === u.id).map((a) => a.rol.nombre),
+      // Si tiene más de un negocio, queda la etapa del último
+      etapa: negociosDeUsuarias.filter((n) => n.usuarioId === u.id).map((n) => n.etapa).pop() || null,
     })));
   } catch (error) {
     console.error(error.message);
