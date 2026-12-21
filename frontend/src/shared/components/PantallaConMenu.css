@@ -1,0 +1,28 @@
+.con-menu {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* El menú se queda fijo mientras se baja por el contenido */
+.con-menu > .menu {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.con-menu__contenido {
+  min-width: 0;
+  padding: 32px;
+}
+
+@media (max-width: 800px) {
+  .con-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .con-menu > .menu {
+    position: static;
+    height: auto;
+  }
+}

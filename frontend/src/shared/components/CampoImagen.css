@@ -1,0 +1,53 @@
+/* Campo para elegir una imagen */
+.campo-imagen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-imagen__vista {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  background: var(--fondo);
+}
+
+.campo-imagen__botones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.campo-imagen__quitar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rojo);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.campo-imagen__quitar:hover {
+  text-decoration: underline;
+}
+
+.campo-imagen__ayuda {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.campo-imagen__mensaje {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.campo-imagen__mensaje--exito {
+  color: var(--exito);
+}
+
+.campo-imagen__mensaje--error {
+  color: var(--error);
+}

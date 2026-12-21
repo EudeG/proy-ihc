@@ -1,0 +1,18 @@
+.etiqueta {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.etiqueta--neutro {
+  background: var(--divisor);
+  color: var(--texto-suave);
+}
+
+.etiqueta--exito {
+  background: var(--exito-fondo);
+  color: var(--exito);
+}

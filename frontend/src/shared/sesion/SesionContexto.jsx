@@ -41,8 +41,12 @@ export function SesionProveedor({ children }) {
     setPerfil(null);
   };
 
+  // El perfil trae los roles y permisos de la persona; estas dos preguntas los consultan
+  const tienePermiso = (clave) => Boolean(perfil?.permisos?.includes(clave));
+  const tieneRol = (nombre) => Boolean(perfil?.roles?.includes(nombre));
+
   return (
-    <SesionContexto.Provider value={{ perfil, cargando, iniciarSesion, cerrarSesion }}>
+    <SesionContexto.Provider value={{ perfil, cargando, iniciarSesion, cerrarSesion, recargarPerfil: cargarPerfil, tienePermiso, tieneRol }}>
       {children}
     </SesionContexto.Provider>
   );

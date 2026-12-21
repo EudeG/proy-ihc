@@ -1,0 +1,48 @@
+/* Ventana emergente */
+.ventana__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.ventana {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.ventana--normal {
+  max-width: 560px;
+}
+
+.ventana--ancha {
+  max-width: 860px;
+}
+
+.ventana__cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--blanco);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ventana__cerrar:hover {
+  background: rgba(0, 0, 0, 0.8);
+}

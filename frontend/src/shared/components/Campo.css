@@ -22,6 +22,14 @@
   color: var(--texto);
 }
 
+/* Caja de varias líneas: altura libre en vez de los 46px de los campos de una línea */
+.campo__control--area {
+  height: auto;
+  min-height: 100px;
+  padding: 12px 16px;
+  resize: vertical;
+}
+
 .campo__control::placeholder {
   color: var(--texto-suave);
   opacity: 0.75;
