@@ -39,6 +39,14 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.INTEGER,
         allowNull: true,
       },
+      lugar: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      imagen: {
+        type: DataTypes.STRING(500),
+        allowNull: true,
+      },
       facilitadorId: {
         type: DataTypes.INTEGER,
         allowNull: true,
