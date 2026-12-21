@@ -1,0 +1,98 @@
+/* Estilos del catálogo de actividades */
+.catalogo__encabezado {
+  margin-bottom: 20px;
+}
+
+.catalogo__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.catalogo__subtitulo {
+  color: var(--texto-suave);
+}
+
+/* Tarjetas (3 por fila) */
+.catalogo__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.actividad-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+  overflow: hidden; /* para que el afiche respete las esquinas redondeadas */
+}
+
+.actividad-tarjeta__etiquetas {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--morado-oscuro);
+}
+
+.actividad-tarjeta__titulo {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.actividad-tarjeta__dato {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.actividad-tarjeta .boton {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+.catalogo__vacio {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1100px) {
+  .catalogo__tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .catalogo__tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Afiche: ocupa todo el ancho de la tarjeta; al pulsarlo se ve completo en una ventana */
+.actividad-tarjeta__afiche {
+  align-self: stretch;
+  margin: -20px -20px 8px;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--fondo);
+  cursor: zoom-in;
+}
+
+.actividad-tarjeta__afiche img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actividad-tarjeta__afiche-grande {
+  display: block;
+  width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}

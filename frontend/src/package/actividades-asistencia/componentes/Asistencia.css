@@ -1,0 +1,113 @@
+/* Estilos de la pantalla "Registro de asistencia" */
+.asistencia__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* El texto ocupa lo que sobra, así los botones quedan a la derecha */
+.asistencia__encabezado > div:first-child {
+  flex: 1 1 320px;
+}
+
+.asistencia__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.asistencia__subtitulo {
+  color: var(--texto-suave);
+}
+
+.asistencia__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.asistencia__encabezado ~ .alerta {
+  margin-bottom: 16px;
+}
+
+/* Actividad elegida y sus etiquetas */
+.asistencia__actividad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.asistencia__selector {
+  width: 420px;
+  max-width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+.asistencia__selector:focus {
+  outline: 2px solid var(--morado);
+  outline-offset: 1px;
+}
+
+/* Tabla */
+.asistencia__tabla {
+  padding: 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+  overflow-x: auto;
+}
+
+.asistencia__fila {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr 150px;
+  align-items: center;
+  gap: 12px;
+  min-width: 560px;
+  padding: 14px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.asistencia__fila:last-child {
+  border-bottom: 0;
+}
+
+.asistencia__fila--programa {
+  grid-template-columns: 1fr 1fr 150px;
+}
+
+.asistencia__fila--cabecera {
+  padding-block: 10px;
+  border-bottom-color: var(--borde);
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.asistencia__casilla {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--rojo);
+  cursor: pointer;
+}
+
+.asistencia__nota {
+  margin-top: 16px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.asistencia__vacio {
+  padding: 32px 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
