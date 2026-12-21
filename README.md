@@ -17,6 +17,24 @@ Proyecto universitario. Todos los datos de prueba son inventados.
 5. `pnpm add exceljs nodemailer` (una sola vez: descarga del informe en Excel y envío de correos)
 6. `pnpm start` y abrir http://localhost:3000/api/salud
 
+### Datos de prueba (semilla)
+
+Después de crear las tablas con `sql/base_datos.sql`, se ejecutan en Neon (SQL Editor), en este orden: `sql/02_materiales.sql`, `sql/03_metas.sql` y, si se quieren datos para mostrar el sistema, `sql/05_semilla.sql`. La semilla agrega 11 usuarias inventadas (`@prueba.test`, con la misma contraseña que `emprendedora@prueba.test`), sus negocios en las tres etapas, 12 actividades (pasadas con asistencia, próximas y una llena), un programa con Unifranz y 18 mensajes de foro. Se puede ejecutar más de una vez sin duplicar nada.
+
+Opcional: `sql/06_usuarios_correo.sql` crea dos cuentas con correos reales para probar el envío de correo (una emprendedora y una administradora, con la misma contraseña que `emprendedora@prueba.test`). Si no quieres subir esos correos a GitHub, agrégalo al `.gitignore`.
+
+Si la base ya existía antes de agregar los afiches, correr una sola vez: `ALTER TABLE actividades ADD COLUMN IF NOT EXISTS imagen VARCHAR(500);`
+
+### Afiches de las actividades (Cloudinary)
+
+Las imágenes no se guardan en el servidor (en Render gratis el disco se borra): se suben a Cloudinary y en la base solo queda la dirección `https://`. Para activarlo:
+
+1. Crear una cuenta gratis en cloudinary.com y copiar la "API environment variable" del panel (Dashboard).
+2. Pegarla en `backend/.env` como `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@NOMBRE_DE_LA_NUBE` (no se sube a GitHub ni se comparte).
+3. Reiniciar el backend.
+
+Sin esa variable todo lo demás funciona; solo la subida de afiches avisa "Falta configurar Cloudinary". No hay que instalar ningún paquete nuevo.
+
 ## Estructura del backend (por paquetes)
 
 Los `controllers` y las `routes` están agrupados en carpetas, una por cada paquete del diagrama de casos de uso. Dentro va un `<tema>.controller.js` y su `<tema>.route.js` con el mismo nombre de carpeta.
@@ -61,14 +79,16 @@ Lo que usan todos los paquetes está en `frontend/src/shared`: `components` (bot
 | POST /api/acceso/sesion                                       | Inicia sesión y devuelve el token                                                                             |
 | GET /api/acceso/perfil                                        | Datos, roles y permisos (pide token)                                                                          |
 | PUT /api/acceso/perfil                                        | Edita mis datos personales (pide token)                                                                       |
-| POST /api/acceso/recuperar                                    | Envía al correo el enlace para cambiar la contraseña                                                          |
-| POST /api/acceso/restablecer                                  | Guarda la contraseña nueva con el enlace del correo                                                           |
+| POST /api/acceso/recuperar | Envía una contraseña temporal al correo |
+| PUT /api/acceso/contrasena | Cambia mi contraseña, pidiendo la actual (pide token) |
 | GET /api/roles                                                | Roles con sus permisos (solo con permiso)                                                                     |
-| GET /api/actividades                                          | Lista de actividades (pide token)                                                                             |
+| GET /api/actividades                                          | Lista de actividades, con cuántas personas se inscribieron en `inscritas` (pide token) |
+| GET /api/actividades/facilitadores                            | Usuarias con rol facilitador, para asignar una actividad (permiso `actividades.gestionar`)                    |
 | GET /api/actividades/:id                                      | Una actividad (pide token)                                                                                    |
-| POST /api/actividades                                         | Crea una actividad (permiso `actividades.gestionar`)                                                          |
+| POST /api/actividades                                         | Crea una actividad: título, tipo, modalidad, fecha de inicio, y opcional temática, fecha de fin, cupo y lugar o enlace (permiso `actividades.gestionar`) |
 | PUT /api/actividades/:id                                      | Edita una actividad (permiso `actividades.gestionar`)                                                         |
 | DELETE /api/actividades/:id                                   | Elimina una actividad sin inscritas (permiso `actividades.gestionar`)                                         |
+| POST /api/actividades/imagen                                  | Sube el afiche (PNG, JPG o WebP de hasta 5 MB, enviado tal cual) a Cloudinary y devuelve `{ url }`; esa dirección se manda en el campo `imagen` al crear o editar (permiso `actividades.gestionar`) |
 | GET /api/inscripciones/mias                                   | Mis inscripciones (pide token)                                                                                |
 | POST /api/inscripciones                                       | Me inscribo a una actividad (pide token)                                                                      |
 | DELETE /api/inscripciones/:id                                 | Cancelo mi inscripción (pide token)                                                                           |
@@ -76,6 +96,7 @@ Lo que usan todos los paquetes está en `frontend/src/shared`: `components` (bot
 | PUT /api/inscripciones/:id/asistencia                         | Marca si asistió (permiso `asistencia.registrar`)                                                             |
 | PUT /api/inscripciones/actividad/:actividadId/culminados      | Marca los culminados que entregó Unifranz, por carnet o correo (permiso `asistencia.registrar`)               |
 | GET /api/inscripciones/actividad/:actividadId/certifier       | Descarga el CSV con quienes cumplieron, para Certifier (permiso `asistencia.registrar`)                       |
+| GET /api/negocios/reglas                                      | Límite editable de la pequeña empresa, para mostrar la etapa mientras se escribe (pide token)                 |
 | GET /api/negocios/mios                                        | Mis negocios con el historial de etapas (pide token)                                                          |
 | POST /api/negocios                                            | Registra un negocio; la etapa se calcula sola (pide token)                                                    |
 | PUT /api/negocios/:id                                         | Edita mi negocio; si cambia de etapa queda en el historial (pide token)                                       |
@@ -86,13 +107,13 @@ Lo que usan todos los paquetes está en `frontend/src/shared`: `components` (bot
 | GET /api/videos                                               | Webinars grabados, con `?categoria=` opcional (pide token)                                                    |
 | GET /api/videos/:id                                           | Una grabación (pide token)                                                                                    |
 | POST /api/videos/:id/vista                                    | Suma una vista (pide token)                                                                                   |
-| POST /api/videos, PUT /api/videos/:id, DELETE /api/videos/:id | Agrega, edita y elimina grabaciones (permiso `videos.gestionar`)                                              |
-| POST /api/videos/lote                                         | Carga varias grabaciones de una vez, el Excel de webinars ya convertido a lista (permiso `videos.gestionar`)  |
+| POST /api/videos, PUT /api/videos/:id, DELETE /api/videos/:id | Agrega, edita y elimina grabaciones, con título, disertante, descripción, enlace, fecha y categoría (permiso `videos.gestionar`) |
+| POST /api/videos/archivo                                      | Carga varias grabaciones de una vez desde un Excel (.xlsx) o CSV enviado tal cual (permiso `videos.gestionar`) |
 | GET /api/materiales/actividad/:actividadId                    | Material de una actividad (pide token)                                                                        |
-| POST /api/materiales, DELETE /api/materiales/:id              | Sube y quita material (permiso `contenido.subir`)                                                             |
-| GET /api/reportes/indicadores                                 | Números generales y avance de la meta; filtros `?desde=&hasta=&departamento=&etapa=` (permiso `reportes.ver`) |
+| POST /api/materiales, DELETE /api/materiales/:id              | Agrega un enlace de material (se completa `https://` y se rechaza lo que no sea dirección web) y lo quita (permiso `contenido.subir`) |
+| GET /api/reportes/indicadores                                 | Números generales, certificados emitidos y avance de la meta; filtros `?desde=&hasta=&departamento=&etapa=` (permiso `reportes.ver`) |
 | GET /api/reportes/rse                                         | Informe de RSE en datos; con `?formato=excel` se descarga el .xlsx (permiso `reportes.exportar`)              |
-| GET /api/usuarios                                             | Usuarias con sus roles (permiso `permisos.gestionar`)                                                         |
+| GET /api/usuarios                                             | Usuarias con sus roles, cédula y etapa de su negocio (permiso `permisos.gestionar`)                           |
 | PUT /api/usuarios/:id/roles                                   | Cambia los roles de una usuaria (permiso `permisos.gestionar`)                                                |
 | GET /api/roles/permisos                                       | Todos los permisos que existen (permiso `permisos.gestionar`)                                                 |
 | PUT /api/roles/:id/permisos                                   | Cambia los permisos de un rol y lo anota en `cambios_permisos` (permiso `permisos.gestionar`)                 |
@@ -101,4 +122,4 @@ Lo que usan todos los paquetes está en `frontend/src/shared`: `components` (bot
 | GET /api/configuraciones                                      | Límites editables, como el de la pequeña empresa (permiso `metas.gestionar`)                                  |
 | PUT /api/configuraciones/:clave                               | Cambia un límite (permiso `metas.gestionar`)                                                                  |
 
-Si falta configurar el correo (`SMTP_*` en `.env`), el enlace de recuperar contraseña aparece en la consola del servidor.
+Si falta configurar el correo (`SMTP_*` en `.env`), la contraseña temporal de recuperar contraseña aparece en la consola del servidor.
