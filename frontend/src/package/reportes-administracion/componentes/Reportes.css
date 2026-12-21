@@ -1,0 +1,180 @@
+/* Estilos de la pantalla "Reportes" */
+.reportes__encabezado {
+  margin-bottom: 20px;
+}
+
+.reportes__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.reportes__subtitulo {
+  color: var(--texto-suave);
+}
+
+/* Filtros */
+.reportes__filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reportes__filtros .boton {
+  height: 46px;
+}
+
+.reportes__encabezado ~ .alerta {
+  margin-bottom: 16px;
+}
+
+.reportes__vacio {
+  padding: 8px 0;
+  color: var(--texto-suave);
+}
+
+/* Cuatro números */
+.reportes__indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.reportes__indicador,
+.reportes__tarjeta {
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.reportes__indicador-etiqueta {
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+}
+
+.reportes__indicador-valor {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reportes__indicador-detalle {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* Tarjetas de abajo: etapas y meta a la izquierda, informe RSE a la derecha */
+.reportes__columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 420fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.reportes__izquierda {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reportes__tarjeta-titulo {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.reportes__tarjeta-texto {
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+}
+
+/* Barras */
+.reportes__barra-fila {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.reportes__barra-fila:last-child {
+  margin-bottom: 0;
+}
+
+.reportes__barra-pista {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+.reportes__barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--morado-oscuro);
+}
+
+.reportes__barra-numero {
+  text-align: right;
+  font-weight: 500;
+}
+
+.reportes__meta-texto {
+  margin-bottom: 10px;
+}
+
+/* Informe RSE */
+.reportes__columnas-rse {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reportes__columnas-rse li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--exito);
+  font-weight: 600;
+}
+
+.reportes__mas {
+  margin: 8px 0 16px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.reportes__tarjeta .campo {
+  margin-bottom: 14px;
+}
+
+.reportes__tarjeta .alerta {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1100px) {
+  .reportes__filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reportes__indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reportes__columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .reportes__filtros,
+  .reportes__indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

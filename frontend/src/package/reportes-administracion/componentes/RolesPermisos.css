@@ -1,0 +1,132 @@
+/* Estilos de la pantalla "Roles y permisos" */
+.roles__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.roles__encabezado > div {
+  flex: 1 1 320px;
+}
+
+.roles__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.roles__subtitulo {
+  color: var(--texto-suave);
+}
+
+.roles__encabezado ~ .alerta {
+  margin-bottom: 16px;
+}
+
+.roles__vacio {
+  padding: 24px 0;
+  color: var(--texto-suave);
+}
+
+/* Roles a la izquierda y permisos a la derecha */
+.roles__columnas {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.roles__lista,
+.roles__permisos {
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.roles__lista-titulo {
+  padding: 4px 12px 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.roles__rol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radio-boton);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.roles__rol:hover {
+  background: var(--fondo);
+}
+
+.roles__rol--activo,
+.roles__rol--activo:hover {
+  background: var(--morado-oscuro);
+  color: var(--blanco);
+}
+
+.roles__rol:focus-visible {
+  outline: 2px solid var(--morado);
+  outline-offset: 2px;
+}
+
+/* Permisos */
+.roles__permisos {
+  padding: 20px;
+}
+
+.roles__permisos-titulo {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.roles__permisos-ayuda {
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+}
+
+.roles__permisos-lista {
+  padding: 0;
+  list-style: none;
+}
+
+.roles__permiso {
+  padding: 14px 0;
+  border-top: 1px solid var(--divisor);
+}
+
+.roles__permiso .interruptor > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roles__permiso-nombre {
+  font-weight: 500;
+}
+
+.roles__permiso-descripcion {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .roles__columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
