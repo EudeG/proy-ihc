@@ -1,0 +1,19 @@
+# Despliegue en Render: un solo servicio que construye la página y la entrega junto con la API.
+# Las claves NO van aquí: se escriben en el panel de Render (sync: false las deja vacías hasta que las llenes).
+services:
+  - type: web
+    name: red-mujer
+    runtime: node
+    plan: free
+    buildCommand: npm install -g pnpm && pnpm --dir frontend install --frozen-lockfile && pnpm --dir frontend build && pnpm --dir backend install --frozen-lockfile
+    startCommand: node backend/src/servidor.js
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRETO
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false

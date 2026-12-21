@@ -1,5 +1,7 @@
 // Punto de partida del backend
 const express = require("express");
+const path = require("path");
+const fs = require("fs");
 const sequelize = require("./config/baseDatos");
 
 const app = express();
@@ -24,7 +26,16 @@ app.get("/api/salud", (req, res) => {
   res.json({ estado: "funcionando" });
 });
 
-const puerto = process.env.PUERTO || 3000;
+// Publicado en internet (Render): el mismo servidor entrega la página (frontend/dist).
+// Así todo vive en una sola dirección y no hay problemas de CORS. En tu computadora no existe esa carpeta y no hace nada.
+const carpetaPagina = path.join(__dirname, "..", "..", "frontend", "dist");
+if (fs.existsSync(carpetaPagina)) {
+  app.use(express.static(carpetaPagina));
+  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(carpetaPagina, "index.html")));
+}
+
+// En Render el puerto lo da la variable PORT; en tu computadora se usa PUERTO o 3000
+const puerto = process.env.PUERTO || process.env.PORT || 3000;
 
 if (!process.env.JWT_SECRETO) {
   console.error("Falta JWT_SECRETO en el archivo .env");
