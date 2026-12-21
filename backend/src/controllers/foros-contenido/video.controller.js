@@ -1,12 +1,14 @@
 // Paquete 3 Foros y contenido | Casos de uso: CU-18, CU-24
 // Webinars grabados (videos de YouTube)
 const { videos } = require("../../config/modelos");
+const { leerArchivoVideos } = require("../../utils/leerArchivoVideos");
+const { prepararVideos, normalizarEnlace } = require("../../utils/prepararVideos");
 
-// Lista de grabaciones; con ?categoria=Finanzas filtra por categoría
+// Lista de grabaciones, la más reciente primero; con ?categoria=Finanzas filtra por categoría
 const getVideos = async (req, res) => {
   try {
     const donde = req.query.categoria ? { categoria: req.query.categoria } : {};
-    const lista = await videos.findAll({ where: donde, order: [["createdAt", "DESC"]] });
+    const lista = await videos.findAll({ where: donde, order: [["fecha", "DESC NULLS LAST"], ["createdAt", "DESC"]] });
     res.json(lista);
   } catch (error) {
     console.error(error.message);
@@ -46,11 +48,23 @@ const postVista = async (req, res) => {
 // Agrega una grabación
 const createVideo = async (req, res) => {
   try {
-    const { titulo, disertante, enlace, categoria } = req.body || {};
+    const { titulo, disertante, descripcion, enlace, fecha, categoria } = req.body || {};
     if (!titulo || !enlace) {
       return res.status(400).json({ mensaje: "Faltan el título o el enlace" });
     }
-    const nuevo = await videos.create({ titulo, disertante, enlace, categoria });
+    const enlaceWeb = normalizarEnlace(enlace);
+    if (!enlaceWeb) {
+      return res.status(400).json({ mensaje: "El enlace debe empezar con http:// o https://" });
+    }
+
+    const nuevo = await videos.create({
+      titulo: titulo.trim(),
+      disertante: disertante || null,
+      descripcion: descripcion || null,
+      enlace: enlaceWeb,
+      fecha: fecha || null,
+      categoria: categoria || null,
+    });
     res.status(201).json(nuevo);
   } catch (error) {
     console.error(error.message);
@@ -65,8 +79,24 @@ const updateVideo = async (req, res) => {
     if (!video) {
       return res.status(404).json({ mensaje: "Grabación no encontrada" });
     }
-    const { titulo, disertante, enlace, categoria } = req.body || {};
-    await video.update({ titulo, disertante, enlace, categoria });
+
+    const { titulo, disertante, descripcion, enlace, fecha, categoria } = req.body || {};
+    if (!titulo || !enlace) {
+      return res.status(400).json({ mensaje: "Faltan el título o el enlace" });
+    }
+    const enlaceWeb = normalizarEnlace(enlace);
+    if (!enlaceWeb) {
+      return res.status(400).json({ mensaje: "El enlace debe empezar con http:// o https://" });
+    }
+
+    await video.update({
+      titulo: titulo.trim(),
+      disertante: disertante || null,
+      descripcion: descripcion || null,
+      enlace: enlaceWeb,
+      fecha: fecha || null,
+      categoria: categoria || null,
+    });
     res.json(video);
   } catch (error) {
     console.error(error.message);
@@ -89,25 +119,28 @@ const deleteVideo = async (req, res) => {
   }
 };
 
-// Carga varias grabaciones de una vez (el Excel de webinars, ya convertido a lista):
-// { "videos": [{ "titulo": "...", "disertante": "...", "enlace": "...", "categoria": "..." }] }
-const createVideosLote = async (req, res) => {
+// Carga varias grabaciones de una vez desde un archivo Excel (.xlsx) o CSV (el cuerpo de la petición es el archivo).
+// Los enlaces que ya existen se saltan, así se puede subir el mismo archivo otra vez sin repetir.
+const cargarArchivo = async (req, res) => {
   try {
-    const lista = req.body?.videos;
-    if (!Array.isArray(lista) || lista.length === 0) {
-      return res.status(400).json({ mensaje: 'Envíe la lista de grabaciones' });
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+      return res.status(400).json({ mensaje: "Elija un archivo Excel (.xlsx) o CSV" });
     }
 
-    // Solo sirven las filas que tienen título y enlace
-    const validas = lista
-      .filter((v) => v && v.titulo && v.enlace)
-      .map((v) => ({ titulo: v.titulo, disertante: v.disertante, enlace: v.enlace, categoria: v.categoria }));
-    if (validas.length === 0) {
-      return res.status(400).json({ mensaje: 'Ninguna fila tiene título y enlace' });
+    let filas;
+    try {
+      filas = await leerArchivoVideos(req.body);
+    } catch (error) {
+      return res.status(400).json({ mensaje: error.message });
+    }
+    if (filas.length === 0) {
+      return res.status(400).json({ mensaje: "El archivo no tiene filas con datos" });
     }
 
-    // Los enlaces que ya existen se saltan, para poder subir el Excel otra vez sin repetir
-    const existentes = await videos.findAll({ where: { enlace: validas.map((v) => v.enlace) }, attributes: ['enlace'] });
+    const guardadas = await videos.findAll({ attributes: ["categoria"], group: ["categoria"] });
+    const { validas, omitidas } = prepararVideos(filas, guardadas.map((v) => v.categoria).filter(Boolean));
+
+    const existentes = await videos.findAll({ where: { enlace: validas.map((v) => v.enlace) }, attributes: ["enlace"] });
     const yaEstan = new Set(existentes.map((v) => v.enlace));
     const nuevas = validas.filter((v) => !yaEstan.has(v.enlace));
 
@@ -115,15 +148,15 @@ const createVideosLote = async (req, res) => {
       await videos.bulkCreate(nuevas);
     }
     res.status(201).json({
-      mensaje: 'Grabaciones cargadas',
+      mensaje: "Archivo procesado",
       cargadas: nuevas.length,
-      repetidas: validas.length - nuevas.length,
-      incompletas: lista.length - validas.length,
+      yaEstaban: validas.length - nuevas.length,
+      omitidas, // filas que no sirven, con su número de fila y el motivo
     });
   } catch (error) {
     console.error(error.message);
-    res.status(500).json({ mensaje: 'No se pudieron cargar las grabaciones' });
+    res.status(500).json({ mensaje: "No se pudieron cargar las grabaciones" });
   }
 };
 
-module.exports = { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo, createVideosLote };
+module.exports = { getVideos, getVideo, postVista, createVideo, updateVideo, deleteVideo, cargarArchivo };

@@ -1,8 +1,9 @@
 // Paquete 3 Foros y contenido | Casos de uso: CU-19, CU-20, CU-23
 // Foros: general (sin actividad) o de una actividad
-const { mensajes_foro, usuarios } = require("../../config/modelos");
+const { mensajes_foro, usuarios, usuarios_roles, roles } = require("../../config/modelos");
 
-// Mensajes visibles. Con ?actividadId=3 trae el foro de esa actividad; sin nada, el foro general
+// Mensajes visibles. Con ?actividadId=3 trae el foro de esa actividad; sin nada, el foro general.
+// A cada mensaje se le agrega el rol de quien lo escribió (para la etiqueta que se ve junto al nombre)
 const getMensajes = async (req, res) => {
   try {
     const lista = await mensajes_foro.findAll({
@@ -10,7 +11,18 @@ const getMensajes = async (req, res) => {
       include: [{ model: usuarios, as: "usuario", attributes: ["id", "nombres", "apellidos"] }],
       order: [["createdAt", "ASC"]],
     });
-    res.json(lista);
+
+    const autores = [...new Set(lista.map((m) => m.usuarioId))];
+    const susRoles = await usuarios_roles.findAll({
+      where: { usuarioId: autores },
+      include: [{ model: roles, as: "rol", attributes: ["nombre"] }],
+    });
+    const rolDe = {};
+    susRoles.forEach((r) => {
+      if (!rolDe[r.usuarioId]) rolDe[r.usuarioId] = r.rol.nombre;
+    });
+
+    res.json(lista.map((m) => ({ ...m.toJSON(), rol: rolDe[m.usuarioId] || null })));
   } catch (error) {
     console.error(error.message);
     res.status(500).json({ mensaje: "No se pudieron obtener los mensajes" });

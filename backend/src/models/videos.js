@@ -17,9 +17,17 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      descripcion: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+      },
       enlace: {
         type: DataTypes.STRING(255),
         allowNull: false,
+      },
+      fecha: {
+        type: DataTypes.DATEONLY,
+        allowNull: true,
       },
       categoria: {
         type: DataTypes.STRING(255),

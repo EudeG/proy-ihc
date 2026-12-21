@@ -24,12 +24,24 @@ const getMateriales = async (req, res) => {
   }
 };
 
+// Deja el enlace listo: si falta "https://" lo agrega (ej. "drive.google.com/..."); si no es una dirección web, devuelve null
+const prepararEnlace = (texto) => {
+  const enlace = String(texto || "").trim();
+  if (/^https?:\/\/\S+$/i.test(enlace)) return enlace;
+  return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(enlace) ? "https://" + enlace : null;
+};
+
 // Agrega material a una actividad
 const createMaterial = async (req, res) => {
   try {
     const { titulo, enlace, actividadId } = req.body || {};
     if (!titulo || !enlace || !actividadId) {
       return res.status(400).json({ mensaje: "Faltan el título, el enlace o la actividad" });
+    }
+
+    const direccion = prepararEnlace(enlace);
+    if (!direccion || direccion.length > 255) {
+      return res.status(400).json({ mensaje: "El enlace debe ser una dirección web (empieza con http:// o https://)" });
     }
 
     const actividad = await actividades.findByPk(actividadId);
@@ -40,7 +52,7 @@ const createMaterial = async (req, res) => {
       return res.status(403).json({ mensaje: "Solo puede subir material a sus actividades" });
     }
 
-    const nuevo = await materiales.create({ titulo, enlace, actividadId });
+    const nuevo = await materiales.create({ titulo: String(titulo).trim(), enlace: direccion, actividadId });
     res.status(201).json(nuevo);
   } catch (error) {
     console.error(error.message);
