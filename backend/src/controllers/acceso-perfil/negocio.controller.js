@@ -22,6 +22,11 @@ const calcularEtapa = (empleados, tieneTurnos, limitePequena) => {
   return "micro";
 };
 
+// Reglas que usa el sistema para clasificar un negocio (para mostrar la etapa mientras la persona escribe)
+const getReglas = async (req, res) => {
+  res.json({ limitePequena: await leerLimitePequena() });
+};
+
 // Negocios de la persona que inició sesión, con el historial de sus etapas
 const getMisNegocios = async (req, res) => {
   try {
@@ -126,4 +131,4 @@ const updateNegocio = async (req, res) => {
   }
 };
 
-module.exports = { getMisNegocios, createNegocio, updateNegocio };
+module.exports = { getReglas, getMisNegocios, createNegocio, updateNegocio };

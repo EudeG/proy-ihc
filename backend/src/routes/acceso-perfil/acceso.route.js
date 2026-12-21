@@ -6,7 +6,7 @@ const {
   getPerfil,
   putPerfil,
   postRecuperar,
-  postRestablecer,
+  putContrasena,
 } = require("../../controllers/acceso-perfil/acceso.controller");
 const verificarSesion = require("../../middleware/verificarSesion");
 
@@ -16,7 +16,7 @@ router.post("/registro", postRegistro);
 router.post("/sesion", postSesion); // iniciar sesión
 router.get("/perfil", verificarSesion, getPerfil);
 router.put("/perfil", verificarSesion, putPerfil); // editar mis datos
-router.post("/recuperar", postRecuperar); // pide el enlace por correo
-router.post("/restablecer", postRestablecer); // guarda la contraseña nueva
+router.post("/recuperar", postRecuperar); // envía una contraseña temporal por correo
+router.put("/contrasena", verificarSesion, putContrasena); // cambiar mi contraseña
 
 module.exports = router;
