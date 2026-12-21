@@ -1,0 +1,225 @@
+/* Estilos del panel de inicio (indicadores, próximas actividades y mi negocio) */
+.panel__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.panel__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.panel__subtitulo {
+  color: var(--texto-suave);
+}
+
+/* Indicadores */
+.panel__indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.indicador,
+.panel__tarjeta {
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.indicador__etiqueta {
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+}
+
+.indicador__valor {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Tarjetas de abajo */
+.panel__columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 380fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.panel__tarjeta-titulo {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.panel__vacio {
+  color: var(--texto-suave);
+}
+
+/* Próximas actividades */
+.actividad {
+  padding: 14px 0;
+  border-top: 1px solid var(--divisor);
+}
+
+.actividad:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.actividad__nombre {
+  font-weight: 500;
+}
+
+.actividad__detalle {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Mi negocio */
+.negocio__nombre {
+  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.negocio__rubro {
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+}
+
+.negocio__etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--morado-oscuro);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 1000px) {
+  .panel__indicadores,
+  .panel__columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel__encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Inicio del equipo */
+.panel__indicadores--cuatro {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.indicador__detalle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.panel__columnas--una {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel__columnas {
+  margin-bottom: 32px;
+}
+
+.panel__seccion-titulo {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Meta del año */
+.meta__cifra {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.meta__de {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.meta__barra {
+  height: 10px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--divisor);
+  overflow: hidden;
+}
+
+.meta__avance {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--morado-oscuro);
+}
+
+/* Herramientas */
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.acceso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.acceso:hover,
+.acceso:focus-visible {
+  border-color: var(--morado);
+}
+
+.acceso__inicial {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fondo);
+  color: var(--morado-oscuro);
+  font-weight: 600;
+}
+
+.acceso__nombre {
+  display: block;
+  font-weight: 600;
+}
+
+.acceso__detalle {
+  display: block;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1000px) {
+  .panel__indicadores--cuatro,
+  .accesos {
+    grid-template-columns: 1fr;
+  }
+}

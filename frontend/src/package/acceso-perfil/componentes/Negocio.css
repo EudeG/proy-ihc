@@ -1,0 +1,129 @@
+/* Estilos de la pantalla "Mi negocio" */
+.negocio__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* El botón no se achica cuando el subtítulo es largo */
+.negocio__encabezado > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.negocio__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.negocio__subtitulo {
+  color: var(--texto-suave);
+}
+
+/* Avisos de guardado o de error, debajo del encabezado */
+.negocio__encabezado ~ .alerta {
+  margin-bottom: 16px;
+}
+
+/* Dos columnas: datos a la izquierda, etapa, crédito e historial a la derecha */
+.negocio__columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 580fr) minmax(0, 360fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.negocio__columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.negocio__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.negocio__titulo-tarjeta {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.negocio__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.negocio__nota {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Etapas */
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.etapas__item {
+  padding: 10px 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-boton);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.etapas__item--actual {
+  border-color: var(--morado-oscuro);
+  background: var(--morado-oscuro);
+  color: var(--blanco);
+  font-weight: 500;
+}
+
+/* Historial */
+.historial__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.historial__fecha {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1000px) {
+  .negocio__columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .negocio__encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .negocio__campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Aviso de que la etapa va a cambiar al guardar */
+.negocio__aviso-etapa {
+  padding: 10px 12px;
+  border-radius: var(--radio-campo);
+  background: var(--exito-fondo);
+  color: var(--exito);
+  font-size: 14px;
+}
