@@ -1,0 +1,141 @@
+/* Tarjetas de "Webinars grabados" y ventana del reproductor */
+.webinars__rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.webinar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+/* Miniatura 16:9. Si no hay imagen se ve el fondo morado con el botón de reproducir */
+.webinar__imagen {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--morado-oscuro), var(--morado));
+  cursor: pointer;
+}
+
+.webinar__imagen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.webinar__imagen:hover img {
+  transform: scale(1.04);
+}
+
+.webinar__reproducir {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.webinar__categoria {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--morado-oscuro);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.webinar__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+
+.webinar__titulo {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.webinar__detalle {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.webinar__descripcion {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+/* Ventana del reproductor */
+.reproductor__video {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.reproductor__video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.reproductor__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.reproductor__titulo {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.reproductor__descripcion {
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.reproductor__enlace {
+  align-self: flex-start;
+  font-size: 14px;
+  color: var(--morado-oscuro);
+}

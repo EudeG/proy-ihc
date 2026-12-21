@@ -1,0 +1,139 @@
+/* Estilos de la pantalla "Webinars grabados" */
+.grabaciones__encabezado {
+  margin-bottom: 20px;
+}
+
+.grabaciones__titulo {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.grabaciones__subtitulo {
+  color: var(--texto-suave);
+}
+
+/* Buscador y categorías en una sola fila */
+.grabaciones__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grabaciones__barra .filtros {
+  margin-bottom: 0;
+}
+
+.buscador {
+  width: 360px;
+  max-width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+.buscador:focus {
+  outline: 2px solid var(--morado);
+  outline-offset: 1px;
+}
+
+/* Lista */
+.grabaciones__lista {
+  padding: 0 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--blanco);
+}
+
+.grabacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--divisor);
+}
+
+.grabacion:first-child {
+  border-top: 0;
+}
+
+.grabacion__texto {
+  min-width: 0;
+}
+
+.grabacion__acciones {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.grabacion__titulo {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.grabacion__detalle {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Descripción: si es larga se recorta a 2 líneas hasta que se pulsa "Ver más" */
+.grabacion__descripcion {
+  margin-top: 8px;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.grabacion__descripcion--corta {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.grabacion__ver-mas,
+.grabacion__accion {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--morado-oscuro);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.grabacion__ver-mas {
+  margin-top: 4px;
+}
+
+.grabacion__ver-mas:hover,
+.grabacion__accion:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.grabacion__accion--peligro {
+  color: var(--rojo);
+}
+
+.grabaciones__vacio {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 600px) {
+  .grabacion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grabacion__acciones {
+    flex-wrap: wrap;
+  }
+}
