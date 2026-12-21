@@ -109,6 +109,8 @@ CREATE TABLE actividades (
   fecha_inicio   TIMESTAMPTZ NOT NULL,
   fecha_fin      TIMESTAMPTZ,
   cupo           INTEGER, -- vacío = sin límite
+  lugar          VARCHAR(255), -- dirección (presencial) o enlace (virtual)
+  imagen         VARCHAR(500), -- afiche de la actividad (dirección en Cloudinary)
   facilitador_id INTEGER REFERENCES usuarios (id) ON DELETE SET NULL ON UPDATE CASCADE,
   created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at     TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -141,7 +143,9 @@ CREATE TABLE videos (
   id         SERIAL PRIMARY KEY,
   titulo     VARCHAR(255) NOT NULL,
   disertante VARCHAR(255),
+  descripcion TEXT,          -- de qué trata el webinar
   enlace     VARCHAR(255) NOT NULL,
+  fecha      DATE,           -- cuándo se hizo el webinar
   categoria  VARCHAR(255),
   vistas     INTEGER DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
